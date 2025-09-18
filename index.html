@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Branching Discussion Guide</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="global-actions">
+    <button id="resume-button" type="button" class="global-button is-hidden">Open presentation</button>
+    <button id="minimize-button" type="button" class="global-button is-hidden">Back to editor</button>
+    <button id="save-notes-button" type="button" class="global-button is-hidden">Save notes</button>
+  </div>
+
+  <main>
+    <section class="input-panel" aria-labelledby="input-heading">
+      <div class="panel-header">
+        <h1 id="input-heading">Create Discussion Guide</h1>
+        <p class="hint">Use square brackets to indicate sections and branching. Example: <code>[if yes]</code>, <code>[if no]</code>, and <code>[section 1] Intro questions</code>.</p>
+      </div>
+      <div class="input-controls">
+        <label for="guide-input" class="sr-only">Discussion guide text</label>
+        <div class="editor-wrap">
+        <div id="guide-editor" class="guide-editor" contenteditable="true" spellcheck="false" aria-label="Discussion guide text"></div>
+        <textarea id="guide-input" class="sr-only" placeholder="[section 1] Ball questions
+Do you have a ball?
+[if yes] What colour is the ball?
+-[if green] Why did you pick green?
+-[if not green] Was a green ball not good enough for you?
+-[if patterned] Tell me about the pattern.
+- How big is the ball?
+[if no] Why didn't you buy a ball?
+- Was the ball too expensive?
+
+[section 2] Wrap-up
+How did you feel the interview went?
+Did it make you want to buy a ball?"></textarea>
+        </div>
+        <div class="control-row">
+          <button id="generate-button" type="button" class="primary">Generate guide</button>
+          <button id="share-button" type="button" class="ghost" aria-label="Share a link to this guide">Share link</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="reader" class="reader hidden" aria-live="polite" tabindex="-1">
+      <div class="layout">
+        <aside class="tree-panel" aria-label="Guide flow" tabindex="0">
+          <div id="tree-container" class="tree"></div>
+          <!-- SVG overlay for lines when using SVG strategy -->
+          <svg id="tree-svg" class="tree-svg" aria-hidden="true"></svg>
+          <div id="participant-tracker" class="participant-tracker is-hidden" role="group" aria-label="Participant tracker">
+            <span class="tracker-label">Participant</span>
+            <div class="tracker-controls">
+              <button id="prev-participant" type="button" class="tracker-button" aria-label="Previous participant">◀</button>
+              <span id="participant-count" class="participant-count" aria-live="polite">1</span>
+              <button id="next-participant" type="button" class="tracker-button" aria-label="Next participant">▶</button>
+            </div>
+          </div>
+        </aside>
+        <article class="presentation" aria-labelledby="question-heading">
+          <div id="question-card" class="question-card">
+            <div class="card-content">
+              <p id="question-heading" class="section-title"></p>
+              <p id="question-text" class="question-text"></p>
+            </div>
+            <label class="note-label" for="note-field">Notes</label>
+            <textarea id="note-field" class="note-field" placeholder="Write notes…" disabled></textarea>
+            <div id="branch-buttons" class="branch-buttons"></div>
+          </div>
+          <div class="nav-bar">
+            <button id="back-button" type="button" class="nav-button ghost">Back</button>
+            <button id="advance-button" type="button" class="nav-button primary">Next</button>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <template id="tree-node-template">
+    <li class="tree-node">
+      <div class="node-row">
+        <button class="node-dot" type="button" data-branch>
+          <span class="sr-only"></span>
+        </button>
+        <span class="node-preview" aria-hidden="true"></span>
+      </div>
+      <ul class="children"></ul>
+    </li>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
